@@ -14,4 +14,10 @@ struct Facility {
 };
 
 void loadFacilities(const string& path, HashTable& hashTable, vector<Facility>& facilities);
+string trimWhitespace(const string& input);
+string toLowerCase(const string& input);
+bool searchByID(const HashTable& hashTable, const string& id, Facility& foundFac);
+vector<Facility> searchByName(const vector<Facility>& facilities, const string& name);
+vector<Facility> searchByCategory(const vector<Facility>& facilities, const string& category);
+
 #endif
