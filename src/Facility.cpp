@@ -71,4 +71,5 @@ void loadFacilities(const string& path, HashTable& hashTable, vector<Facility>& 
     }
 
     cout << path << ": " << accepted << " accepted, " << rejected << " rejected." << endl;
+    cout << "Hash Table: capacity=" << hashTable.getCapacity() << ", entries=" << hashTable.getEntriesCount() << ", collisions=" << hashTable.getCollisionCount() << endl;
 }
