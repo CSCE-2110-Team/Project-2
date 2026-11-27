@@ -24,19 +24,27 @@ int main(int argc, char* argv[]) {
   DepartmentTree departmentTree;
   departmentTree.loadDepartments("departments.txt"); //This needs to be reworked to accept a data/ input.
     
-  while (selection != 0) {
+  while (selection != 18) {
     cout << "===== Smart Campus Navigation and Facility Analytics System =====" << endl;
     cout << endl;
     cout << "1. View all Facilities" << endl;
     cout << "2. Search facility by ID" << endl;
-    cout << "3. View campus graph" << endl;
-    cout << "4. Display graph counts and degrees" << endl;
-    cout << "5. Find reachable buildings (BFS)" << endl;
-    cout << "6. Add department" << endl;
-    cout << "7. Search department" << endl;
-    cout << "8. Display department hierarchy" << endl;
-    cout << "9. Run preorder traversal" << endl;
-    cout << "0. Exit" << endl;
+    cout << "3. Search facility by name" << endl;
+    cout << "4. Search facility by category" << endl;
+    cout << "5. View campus graph" << endl;
+    cout << "6. Display graph counts and degrees" << endl;
+    cout << "7. Find reachable buildings (BFS)" << endl;
+    cout << "8. Find shortest path (BFS)" << endl;
+    cout << "9. Add department" << endl;
+    cout << "10. Search department" << endl;
+    cout << "11. Display department hierarchy" << endl;
+    cout << "12. Preorder traversal" << endl;
+    cout << "13. Postorder Traversal" << endl;
+    cout << "14. Level-order Traversal" << endl;
+    cout << "15. Department statistics" << endl;
+    cout << "16. Facilty category report" << endl;
+    cout << "17. Graph connectivity report" << endl;
+    cout << "18. Exit" << endl;
 
     cout << "Enter choice: ";
     
@@ -86,15 +94,21 @@ int main(int argc, char* argv[]) {
         }
     }
     else if (selection == 3) {
-      graph.displayGraph();
     }
     else if (selection == 4) {
-      graph.displayCounts();
     }
     else if (selection == 5) {
-      graph.displayReachable();
+      graph.displayGraph();
     }
     else if (selection == 6) {
+      graph.displayCounts();
+    }
+    else if (selection == 7) {
+      graph.displayReachable();
+    }
+    else if (selection == 8) {
+    }
+    else if (selection == 9) {
       string parent, department;
 
       cout << "Enter parent department: ";
@@ -107,7 +121,7 @@ int main(int argc, char* argv[]) {
       departmentTree.addDepartment(parent, department);
     }
 
-    else if (selection == 7) {
+    else if (selection == 10) {
       string name;
 
       cout << "Enter department name to search: ";
@@ -117,14 +131,24 @@ int main(int argc, char* argv[]) {
       departmentTree.searchDepartment(name);
     }
 
-    else if (selection == 8) {
+    else if (selection == 11) {
       departmentTree.displayHierarchy();
     }
 
-    else if (selection == 9) {
+    else if (selection == 12) {
       departmentTree.preorderTraversal();
     }
-    else if (selection == 0) {
+    else if (selection == 13) {
+    }
+    else if (selection == 14) {
+    }
+    else if (selection == 15) {
+    }
+    else if (selection == 16) {
+    }
+    else if (selection == 17) {
+    }
+    else if (selection == 18) {
       cout << "Exiting... " << endl;
     }
     else {
