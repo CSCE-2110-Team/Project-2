@@ -8,7 +8,12 @@ Wesley Jackson:
 
 Robert Clark:
 -incharge of Facility Loading
+-Implemented Facility search by category and name
+-created facilites.txt testing file
+-filled in test_results
 -did Hash table and search
--created main.cpp and skeleton of menu
+-filled in design document with hash function and collision data
+-created run cmd and input fil structure in readme.txt
+-created main.cpp and skeleton of menu for M1 and Final
 -primary debugger 
 -tested and verified code compiled in CELL SERVERS
