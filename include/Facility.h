@@ -19,5 +19,6 @@ string toLowerCase(const string& input);
 bool searchByID(const HashTable& hashTable, const string& id, Facility& foundFac);
 vector<Facility> searchByName(const vector<Facility>& facilities, const string& name);
 vector<Facility> searchByCategory(const vector<Facility>& facilities, const string& category);
+void generateCategoryReport(const vector<Facility>& facilities);
 
 #endif
