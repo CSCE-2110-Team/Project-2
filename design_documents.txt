@@ -31,7 +31,7 @@ DepartmentTree Class:
 HASH FUNCTION:
   Formula: hash = (hash * 31 + c) % capacity (see hashtable.cpp)
       -Multiplied by 31 because it is a prime number
-      -using last hash value to calculate next prevents IDs with the same numbers in a different order from colliding.
+      -last hash value multiplied by 31 prevents the same numbers in a different order from colliding.
       -All set to uppercase to make it case-insensitive
 
 Collision Strategy:
