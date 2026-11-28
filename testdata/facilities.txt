@@ -1,0 +1,44 @@
+#Valid Testing Facilities that meet all parameters
+F001|Main Lab|Science Building|Laboratory
+F002|Physics Lab A|Science Building|Laboratory
+F003|Tutoring Room|Library|Tutoring
+F004|Computer Lab 1|Engineering Building|Computer Lab
+F005|Lecture Hall 101|Business Building|Classroom
+F006|Office Suite A|Student Union|Office
+F007|Fitness Equipment|Gym|Recreation
+F008|Research Lab|Science Building|Laboratory
+F009|Study Space|Library|Study Area
+F010|Networking Lab|Engineering Building|Computer Lab
+F011|Chemistry Lab|Science Building|Laboratory
+F012|Biology Lab|Science Building|Laboratory
+F013|Discussion Room A|Business Building|Classroom
+F014|Discussion Room B|Business Building|Classroom
+F015|Server Room|Engineering Building|Computer Lab
+F016|Archive Storage|Library|Storage
+F017|Maker Space|Student Union|Lab
+F018|Dance Studio|Gym|Recreation
+F019|Telescope Room|Observatory|Astronomy
+F020|Equipment Room|Gym|Storage
+
+#Duplicate Facilities to be rejected
+f001|Main Lab|Science Building|Laboratory
+F001|Main Lab|Student Union|Office
+f001|Main Lab|Gym|Recreation
+
+#Same name facilities
+F021|Study Room|Library|Study Area
+F022|Tutoring Room|Student Union|Tutoring
+
+#Missing field
+F023||Science Building|Laboratory
+F024|Study Space|Science Building|
+
+#Building that does not exist
+F025|Test Lab|Fake Name|Laboratory
+
+#ID formatted incorrectly
+FA01|Invalid ID Format|Science Building|Laboratory
+F1|Too Few Digits|Science Building|Laboratory
+F12|Still Too Few Digits|Science Building|Laboratory
+F1234|Too Many Digits|Science Building|Laboratory
+X123|Wrong Letter|Science Building|Laboratory

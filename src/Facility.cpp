@@ -1,3 +1,7 @@
+/*
+ *Manages facility records with validation, search operations by ID, name, and category, and category reporting. Uses custom hash table ID-based lookup.
+ *Author- Robert Clark
+ */
 #include "Facility.h"
 #include "HashTable.h"
 #include <cctype>
