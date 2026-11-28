@@ -1,6 +1,6 @@
 /*
  *Custom hash table with separate chaining collision strategy
- * Author: Robert Clark
+ *Author- Robert Clark
  */
 #include "HashTable.h"
 #include <cctype>
