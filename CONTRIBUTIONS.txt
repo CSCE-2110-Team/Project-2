@@ -10,6 +10,7 @@ Robert Clark:
 -incharge of Facility Loading
 -Implemented Facility search by category and name
 -created facilites.txt testing file
+-created facility category report
 -filled in test_results
 -did Hash table and search
 -filled in design document with hash function and collision data
