@@ -3,6 +3,7 @@
 #include <cctype>
 #include <fstream>
 #include <iostream>
+#include <iomanip>
 
 using namespace std;
 
@@ -157,3 +158,46 @@ vector<Facility> searchByCategory(const vector<Facility>& facilities, const stri
     return matches;
 }
 
+void generateCategoryReport(const vector<Facility>& facilities) {
+    if (facilities.empty()) {
+        cout << "No facilities available. Total: 0" << endl;
+        return;
+    }
+
+    struct CategoryInfo {
+        string originalSpelling;
+        string lowerCase;
+        int count;
+    };
+
+    vector<CategoryInfo> categories;
+
+    for (const Facility& fac : facilities) {
+        string lowerCategory = toLowerCase(fac.category);
+
+        bool found = false;
+        for (auto& cat : categories) {
+            if (cat.lowerCase == lowerCategory) {
+                cat.count++;
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            categories.push_back({fac.category, lowerCategory, 1});
+        }
+    }
+
+    int totalFacilities = static_cast<int>(facilities.size());
+
+    cout << "========== Facility Category Report ==========" << endl;
+    for (const auto& cat : categories) {
+        double percentage = (static_cast<double>(cat.count) / static_cast<double>(totalFacilities)) * 100.0;
+
+        cout << fixed << setprecision(1);
+        cout << cat.originalSpelling << ": " << cat.count << " (" << percentage << "%)" << endl;
+    }
+
+    cout << "\nTotal facilities: " << totalFacilities << endl;
+}
