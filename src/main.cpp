@@ -155,6 +155,7 @@ int main(int argc, char* argv[]) {
     else if (selection == 15) {
     }
     else if (selection == 16) {
+      generateCategoryReport(facilities);
     }
     else if (selection == 17) {
     }
