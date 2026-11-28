@@ -19,7 +19,7 @@ int main(int argc, char* argv[]) {
   graph.loadConnections(directory);
   HashTable hashTable(19);
     vector<Facility> facilities;
-    loadFacilities("data/facilities.txt", hashTable, facilities);
+    loadFacilities(directory + "facilities.txt", hashTable, facilities);
 
   DepartmentTree departmentTree;
   departmentTree.loadDepartments("departments.txt"); //This needs to be reworked to accept a data/ input.
