@@ -1,7 +1,4 @@
-/*
- *Custom hash table with separate chaining collision strategy
- * Author: Robert Clark
- */
+
 #ifndef DEPARTMENT_H
 #define DEPARTMENT_H
 
