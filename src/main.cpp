@@ -67,35 +67,45 @@ int main(int argc, char* argv[]) {
     }
     else if (selection == 2) {
       cout << "Enter facility ID: ";
-        string id;
-        getline(cin, id);
+      string id;
+      getline(cin, id);
 
-        int first = static_cast<int>(id.find_first_not_of(" \t\r\n"));
-        if (first < 0) {
-          cout << "Facility ID can not be blank." << endl;
-            continue;
-        }
-        id = id.substr(first, id.find_last_not_of(" \t\r\n") - first + 1);
-        for (char& ch : id) {
-          ch = static_cast<char>(toupper(static_cast<unsigned char>(ch)));
-        }
-
-        if (id.size() != 4 || id[0] != 'F' || !isdigit(static_cast<unsigned char>(id[1])) || !isdigit(static_cast<unsigned char>(id[2])) || !isdigit(static_cast<unsigned char>(id[3]))) {
-          cout << "Invalid ID." << endl;
-          continue;
-        }
-
-        Facility match;
-        if (hashTable.lookup(id, match)) {
-          cout << "Found: " << match.name << " | " << match.building << " | " << match.category << '\n';
-        } 
-        else {
-          cout << "No facility found with ID " << id << "Please try again" << endl;
-        }
+      Facility match;
+      if (searchByID(hashTable, id, match)) {
+        cout << "Found: " << match.name << " | " << match.building << " | " << match.category << endl;
+      }
     }
     else if (selection == 3) {
+      cout << "Enter facility name: ";
+      string searchName;
+      getline(cin, searchName);
+
+      vector<Facility> matches = searchByName(facilities, searchName);
+
+      if (matches.empty()) {
+        cout << "No facilities found with name: " << trimWhitespace(searchName) << endl;
+      } else {
+        for (const Facility& match : matches) {
+          cout << match.id << " | " << match.name << " | " << match.building << " | " << match.category << endl;
+        }
+        cout << "Total matches: " << matches.size() << endl;
+      }
     }
     else if (selection == 4) {
+      cout << "Enter facility category: ";
+      string searchCategory;
+      getline(cin, searchCategory);
+
+      vector<Facility> matches = searchByCategory(facilities, searchCategory);
+
+      if (matches.empty()) {
+        cout << "No facilities found with category: " << trimWhitespace(searchCategory) << endl;
+      } else {
+        for (const Facility& match : matches) {
+          cout << match.id << " | " << match.name << " | " << match.building << " | " << match.category << endl;
+        }
+        cout << "Total matches: " << matches.size() << endl;
+      }
     }
     else if (selection == 5) {
       graph.displayGraph();
