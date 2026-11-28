@@ -1,6 +1,6 @@
 /*
- * Manages facility records with validation, search operations by ID, name, and category, and category reporting. Uses custom hash table ID-based lookup.
- * Author: Robert Clark
+ *Manages facility records with validation, search operations by ID, name, and category, and category reporting. Uses custom hash table ID-based lookup.
+ *Author- Robert Clark
  */
 #ifndef FACILITY_H
 #define FACILITY_H
