@@ -43,6 +43,7 @@ public:
 
     //Final functions
     void shortestPath() const;
+    void ConnectivityReport() const;
     std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> graphBFS(BuildingNode* start) const
 
     //Loader Functions
