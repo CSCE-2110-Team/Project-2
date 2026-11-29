@@ -69,3 +69,8 @@ Collision strategy: We decided to use seperate chaining. By making each bucket a
 when inserting into an already occupied bucket the collision count increases by 1.
 Duplicate IDs do not count, and are rejected.
 The table is set to intialize with a capacity of 19. Each of the buckets lists can grow though.
+
+-Tia 
+(Member C)
+
+I was responsible for creating the Department Tree. It organizes campus departments and shows how they are connected. I used a general tree because each department can have multiple child departments. The program can load departments from `departments.txt`, add new departments, search for departments, and display the department hierarchy. It also supports preorder, postorder, and level-order traversals. The program can count the total departments, count the leaf departments, and show the height of the tree. I created `department.h` and `department.cpp` to hold the department tree code. This part of the project makes it easier to organize and find campus departments.
