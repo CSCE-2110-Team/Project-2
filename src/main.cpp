@@ -148,10 +148,13 @@ int main(int argc, char* argv[]) {
       departmentTree.preorderTraversal();
     }
     else if (selection == 13) {
+      departmentTree.postorderTraversal();
     }
     else if (selection == 14) {
+      departmentTree.levelOrderTraversal();
     }
     else if (selection == 15) {
+      departmentTree.displayStatistics();
     }
     else if (selection == 16) {
       generateCategoryReport(facilities);
