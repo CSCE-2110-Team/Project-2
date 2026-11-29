@@ -1,5 +1,51 @@
 = Design Document =
 
+MAIN CLASSES:
+
+Facility Class:
+  -Loads and manages facility records from facilities.txt
+  -Validates facility data against accepted buildings
+  -Rejects duplicate IDs and invalid records and is not case sensitive
+  -Supports facility searches by name and category
+  -Provides facility category reporting
+
+HashTable Class:
+  -Custom hash table implementation using separate chaining
+  -Keyed by uppercase normalized facility ID strings
+  -Supports insertion, lookup, and duplicate detection
+  -Tracks collisions during loading for diagnostics
+  -Provides O(1) average lookup performance
+
+CampusGraph Class:
+  -Campus graph with adjacency list representation using vectors
+  -Loads buildings and connections from files
+  -Supports BFS pathfinding and connectivity analysis
+  -Provides reachability and shortest path queries
+
+DepartmentTree Class:
+  -General tree structure for academic department hierarchy
+  -Supports insertion, search, and traversal operations
+  -Provides preorder, postorder, and level-order traversals
+  -Displays department statistics and relationships
+
+HASH FUNCTION:
+  Formula: hash = (hash * 31 + c) % capacity (see hashtable.cpp)
+      -Multiplied by 31 because it is a prime number
+      -last hash value multiplied by 31 prevents the same numbers in a different order from colliding.
+      -All set to uppercase to make it case-insensitive
+
+Collision Strategy:
+  Seperate Chaining (as recommended)
+      -Every bucket is a linked list
+      -same index hashes are stored in the same chain
+      -chains can grow forever
+      -capacity of 19 because it is a decent size and prime
+  Counting:
+      -Insertion into a non-empty bucket increments the collision count.
+      -Only counted for accpeted insertions
+          -Rejections do not increment the counter
+      -facility summary prints the hash table capacity, entries, and collisions.
+
 - Wesley
 When I was designing my part of the project, the Campus Graph, I chose to do an adjacency list utilizing a struct (BuildingNode) with a 'string' (name) and 'vector' (neighbors) which I then stored in a vector (buildings).
 I didn't choose an adjacency matrix mostly because I felt like a list would be easier, plus it was recommended to do a list.

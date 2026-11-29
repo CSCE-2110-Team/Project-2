@@ -19,24 +19,32 @@ int main(int argc, char* argv[]) {
   graph.loadConnections(directory);
   HashTable hashTable(19);
     vector<Facility> facilities;
-    loadFacilities("data/facilities.txt", hashTable, facilities);
+    loadFacilities(directory + "facilities.txt", hashTable, facilities);
 
   DepartmentTree departmentTree;
   departmentTree.loadDepartments(directory + "departments.txt"); //fixed
     
-  while (selection != 0) {
+  while (selection != 18) {
     cout << "===== Smart Campus Navigation and Facility Analytics System =====" << endl;
     cout << endl;
     cout << "1. View all Facilities" << endl;
     cout << "2. Search facility by ID" << endl;
-    cout << "3. View campus graph" << endl;
-    cout << "4. Display graph counts and degrees" << endl;
-    cout << "5. Find reachable buildings (BFS)" << endl;
-    cout << "6. Add department" << endl;
-    cout << "7. Search department" << endl;
-    cout << "8. Display department hierarchy" << endl;
-    cout << "9. Run preorder traversal" << endl;
-    cout << "0. Exit" << endl;
+    cout << "3. Search facility by name" << endl;
+    cout << "4. Search facility by category" << endl;
+    cout << "5. View campus graph" << endl;
+    cout << "6. Display graph counts and degrees" << endl;
+    cout << "7. Find reachable buildings (BFS)" << endl;
+    cout << "8. Find shortest path (BFS)" << endl;
+    cout << "9. Add department" << endl;
+    cout << "10. Search department" << endl;
+    cout << "11. Display department hierarchy" << endl;
+    cout << "12. Preorder traversal" << endl;
+    cout << "13. Postorder Traversal" << endl;
+    cout << "14. Level-order Traversal" << endl;
+    cout << "15. Department statistics" << endl;
+    cout << "16. Facilty category report" << endl;
+    cout << "17. Graph connectivity report" << endl;
+    cout << "18. Exit" << endl;
 
     cout << "Enter choice: ";
     
@@ -59,42 +67,58 @@ int main(int argc, char* argv[]) {
     }
     else if (selection == 2) {
       cout << "Enter facility ID: ";
-        string id;
-        getline(cin, id);
+      string id;
+      getline(cin, id);
 
-        int first = static_cast<int>(id.find_first_not_of(" \t\r\n"));
-        if (first < 0) {
-          cout << "Facility ID can not be blank." << endl;
-            continue;
-        }
-        id = id.substr(first, id.find_last_not_of(" \t\r\n") - first + 1);
-        for (char& ch : id) {
-          ch = static_cast<char>(toupper(static_cast<unsigned char>(ch)));
-        }
-
-        if (id.size() != 4 || id[0] != 'F' || !isdigit(static_cast<unsigned char>(id[1])) || !isdigit(static_cast<unsigned char>(id[2])) || !isdigit(static_cast<unsigned char>(id[3]))) {
-          cout << "Invalid ID." << endl;
-          continue;
-        }
-
-        Facility match;
-        if (hashTable.lookup(id, match)) {
-          cout << "Found: " << match.name << " | " << match.building << " | " << match.category << '\n';
-        } 
-        else {
-          cout << "No facility found with ID " << id << "Please try again" << endl;
-        }
+      Facility match;
+      if (searchByID(hashTable, id, match)) {
+        cout << "Found: " << match.name << " | " << match.building << " | " << match.category << endl;
+      }
     }
     else if (selection == 3) {
-      graph.displayGraph();
+      cout << "Enter facility name: ";
+      string searchName;
+      getline(cin, searchName);
+
+      vector<Facility> matches = searchByName(facilities, searchName);
+
+      if (matches.empty()) {
+        cout << "No facilities found with name: " << trimWhitespace(searchName) << endl;
+      } else {
+        for (const Facility& match : matches) {
+          cout << match.id << " | " << match.name << " | " << match.building << " | " << match.category << endl;
+        }
+        cout << "Total matches: " << matches.size() << endl;
+      }
     }
     else if (selection == 4) {
-      graph.displayCounts();
+      cout << "Enter facility category: ";
+      string searchCategory;
+      getline(cin, searchCategory);
+
+      vector<Facility> matches = searchByCategory(facilities, searchCategory);
+
+      if (matches.empty()) {
+        cout << "No facilities found with category: " << trimWhitespace(searchCategory) << endl;
+      } else {
+        for (const Facility& match : matches) {
+          cout << match.id << " | " << match.name << " | " << match.building << " | " << match.category << endl;
+        }
+        cout << "Total matches: " << matches.size() << endl;
+      }
     }
     else if (selection == 5) {
-      graph.displayReachable();
+      graph.displayGraph();
     }
     else if (selection == 6) {
+      graph.displayCounts();
+    }
+    else if (selection == 7) {
+      graph.displayReachable();
+    }
+    else if (selection == 8) {
+    }
+    else if (selection == 9) {
       string parent, department;
 
       cout << "Enter parent department: ";
@@ -106,7 +130,7 @@ int main(int argc, char* argv[]) {
       departmentTree.addDepartment(parent, department);
     }
 
-    else if (selection == 7) {
+    else if (selection == 10) {
       string name;
 
       cout << "Enter department name to search: ";
@@ -116,14 +140,25 @@ int main(int argc, char* argv[]) {
       departmentTree.searchDepartment(name);
     }
 
-    else if (selection == 8) {
+    else if (selection == 11) {
       departmentTree.displayHierarchy();
     }
 
-    else if (selection == 9) {
+    else if (selection == 12) {
       departmentTree.preorderTraversal();
     }
-    else if (selection == 0) {
+    else if (selection == 13) {
+    }
+    else if (selection == 14) {
+    }
+    else if (selection == 15) {
+    }
+    else if (selection == 16) {
+      generateCategoryReport(facilities);
+    }
+    else if (selection == 17) {
+    }
+    else if (selection == 18) {
       cout << "Exiting... " << endl;
     }
     else {

@@ -1,3 +1,7 @@
+/*
+ *Custom hash table with separate chaining collision strategy
+ *Author- Robert Clark
+ */
 #ifndef HASHTABLE_H
 #define HASHTABLE_H
 #include "Facility.h"
