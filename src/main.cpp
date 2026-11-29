@@ -22,7 +22,7 @@ int main(int argc, char* argv[]) {
     loadFacilities("data/facilities.txt", hashTable, facilities);
 
   DepartmentTree departmentTree;
-  departmentTree.loadDepartments("departments.txt"); //This needs to be reworked to accept a data/ input.
+  departmentTree.loadDepartments(directory + "departments.txt"); //fixed
     
   while (selection != 0) {
     cout << "===== Smart Campus Navigation and Facility Analytics System =====" << endl;
