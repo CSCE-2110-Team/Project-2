@@ -135,7 +135,6 @@ int main(int argc, char* argv[]) {
       string name;
 
       cout << "Enter department name to search: ";
-      cin.ignore();
       getline(cin, name);
 
       departmentTree.searchDepartment(name);
