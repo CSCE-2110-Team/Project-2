@@ -18,7 +18,9 @@ Robert Clark:
 -created main.cpp and skeleton of menu for M1 and Final
 -primary debugger 
 -tested and verified code compiled in CELL SERVERS
-I mainly built the hash function, facility loading, and the main menu. I also did all of the testing in the Cell servers to ensure the project compiled. I reviewed my teamates code and notified them if any of the code was preventing complilation, but only if the fix required was not simple such as a typo. One bug I noticed during the original creating of my hash function, was that I did not account for two IDs having the same numbers, but in a different order. I fixed that by multiplying by 31 on each hash so they are unique.
+I mainly built the hash function, facility loading, and the main menu. I also did all of the testing in the Cell servers to ensure the project compiled. I reviewed my teamates code and notified them if any of the code was preventing complilation, but only if the fix required was not simple such as a typo. 
+One bug I noticed during the original creating of my hash function, was that I did not account for two IDs having the same numbers, but in a different order. 
+I fixed that by multiplying by 31 on each hash so they are unique.
 
 Tia Davis
 (Member C)
