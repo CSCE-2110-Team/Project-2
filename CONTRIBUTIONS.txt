@@ -1,10 +1,16 @@
 Wesley Jackson:
+/Milestone 1
 - Completely built CampusGraph.h and CampusGraph.cpp
 -- Completed Campus Graph
 -- Completed BFS Search Reachability.
 - Did some work on main.cpp to meet project requirements.
 -- Added some getline handling and argc/argv parameters.
 - Added the data files, I guess, but that wasn't hard.
+/Final Submission
+- Updated BFS search to be more broadly applicable for several uses.
+- Updated Reachability to use the new BFS search instead of having it built in.
+- Used existing functions and new BFS function to make the required shortest path and connectivity report functions.
+- Added my functions to the main.cpp menu.
 
 Robert Clark:
 -incharge of Facility Loading
