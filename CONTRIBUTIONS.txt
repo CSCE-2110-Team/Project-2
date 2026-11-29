@@ -17,13 +17,13 @@ Tia Davis
 (Member C)
 I was responsible for creating the Department Tree for the project.
 
-- Created `department.h` and `department.cpp`.
-- Created `departments.txt` with the department information.
+- Created department.h and department.cpp.
+- Created departments.txt with the department information.
 - Added code to load and add departments.
 - Added department searching.
 - Added the department hierarchy display.
 - Added preorder, postorder, and level-order traversals.
-- Added department statistics (total departments, leaves, and height).
+- Added department statistics total departments, leaves, and height.
 - Connected my department features to the main menu.
 - Helped test and fix errors in the department code.
 
