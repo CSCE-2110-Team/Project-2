@@ -11,7 +11,7 @@
 #include <fstream>
 #include <queue>
 #include <cctype>
-#include algorithm
+#include <algorithm>
 
 //Destructor, prevents memory leaks from pointers not being eradicated properly.
 CampusGraph::~CampusGraph() {
