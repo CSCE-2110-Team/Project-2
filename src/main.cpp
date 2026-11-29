@@ -117,6 +117,7 @@ int main(int argc, char* argv[]) {
       graph.displayReachable();
     }
     else if (selection == 8) {
+      graph.shortestPath();
     }
     else if (selection == 9) {
       string parent, department;
