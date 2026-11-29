@@ -274,6 +274,64 @@ std::tuple<BuildingNode*, int, BuildingNode*>* getResultPointer(std::vector<std:
     return nullptr;
 }
 
+void CampusGraph::ConnectivityReport() const {
+    //Get total buildings
+    int buildingCount = CampusBuildings.size();
+    if (buildingCount == 0) {
+        std::cout << "(No Buildings)" << std::endl;
+        return;
+    }
+
+    //Get the sum of all degrees, the highest degree (including all buildings tied for max), and all isolated buildings, and determine the component count! (This parts a real overachiever eh?)
+    int degreeSum = 0;
+    int maxDegree = 0;
+    int componentCount = 0;
+    std::vector<BuildingNode*> maxDegreers;
+    std::vector<BuildingNode*> isolationists;
+    std::vector<BuildingNode*> visited;
+    for (BuildingNode* b : CampusBuildings) {
+        int degree = b->neighbors.size();
+        degreeSum += degree;
+
+        //If degree is higher than max, push out all the loser buildings who thought they had the highest degree and put in the new champion.
+        if (degree > maxDegree) {
+            maxDegree = degree;
+            maxDegreers.clear();
+            maxDegreers.push_back(b);
+        } //Else if you match the maxDegree record, just like, co-own that spot? Just scoot in.
+        else if (degree == maxDegree) {
+            maxDegreers.push_back(b);
+        }
+
+        //Also, if your degree is zero? You got no friends. Get isolationisted!
+        if (degree == 0) isolationists.push_back(b);
+
+        //Component detection section past here. If you were already discovered, sod off.
+        if (std::find(visited.begin(), visited.end(), b) != visited.end()) continue;
+
+        //Find all connected nodes.
+        std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> component = graphBFS(b);
+
+        //Mark these all as a component visited.
+        for (const std::tuple<BuildingNode*, int, BuildingNode*>& result : component) visited.push_back(std::get<0>(result));
+
+        //'tis one component.
+        componentCount++;
+    }
+
+    //Total Connections can be calculated (for undirected graphs) using the sum of all degrees divided by two. I'm pretty sure I already explained this somewhere else... But I don't care!
+    int connectionCount = degreeSum/2;
+
+    //Now to report to the user our brilliant report, which I'm sure they'll appreciate (not).
+    std::cout << "Total Buildings: " << buildingCount << std::endl;
+    std::cout << "Total Connections: " << connectionCount << std::endl;
+    std::cout << "Highest Degree: " << maxDegree << ", held by:";
+    for (BuildingNode* b : maxDegreers) std::cout << " " << b->buildingName;
+    std::cout << std::endl << "Isolated Buildings:";
+    for (BuildingNode* b : isolationists) std::cout << " " << b->buildingName;
+    std::cout << std::endl << "Total Components: " << componentCount << std::endl;
+}
+
 //Does a BFS as according to specifications and what not. It keeps track of what nodes it 'sees' and 'visits', noting distances and from which 'parent' node that distance was recorded from.
 std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> CampusGraph::graphBFS(BuildingNode* start) const {
     //Build queue and visited. Tuple is node, distance, parent node.
