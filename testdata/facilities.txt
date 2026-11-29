@@ -25,6 +25,9 @@ f001|Main Lab|Science Building|Laboratory
 F001|Main Lab|Student Union|Office
 f001|Main Lab|Gym|Recreation
 
+#Lowercase ID that is also a duplicate
+f010|Different Networking Lab|Engineering Building|Computer Lab
+
 #Same name facilities
 F021|Study Room|Library|Study Area
 F022|Tutoring Room|Student Union|Tutoring
