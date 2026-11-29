@@ -159,6 +159,7 @@ int main(int argc, char* argv[]) {
       generateCategoryReport(facilities);
     }
     else if (selection == 17) {
+      graph.ConnectivityReport();
     }
     else if (selection == 18) {
       cout << "Exiting... " << endl;
