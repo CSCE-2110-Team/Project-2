@@ -163,12 +163,8 @@ void CampusGraph::displayCounts() const {
     }
 }
 
-//Does a BFS as according to specifications and what not. It keeps track of what nodes it 'sees' and 'visits'. At the end it reports all of its visited nodes and how far they were from the initial node.
+//Uses graphBFS to get distances and using the returned results, reports all of its visited nodes and how far they were from the initial node.
 void CampusGraph::displayReachable() const {
-    //Build queue and visited. Pair is node, distance.
-    std::queue<std::pair<BuildingNode*, int>> visitQueue;
-    std::vector<std::pair<BuildingNode*, int>> distances;
-    
     //Get user input.
     std::cout << "Input starting building name: ";
     std::string name;
@@ -187,23 +183,40 @@ void CampusGraph::displayReachable() const {
         std::cout << "Invalid name (Building Name does not exist)" << std::endl;
         return;
     }
+
+    //Does the BFS search. See graphBFS for more.
+    std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> results = graphBFS(start);
+    
+    //Report back to the user like the good script we are.
+    std::cout << "Reachable buildings from " << start->buildingName << std::endl;
+    for (const std::tuple<BuildingNode*, int, BuildingNode*>& bd : results) {
+        std::cout << std::get<0>(bd)->buildingName << " (distance " << std::get<1>(bd) << ")" << std::endl;
+    }
+    std::cout << "Reachable: " << results.size() << " of " << CampusBuildings.size() << " buildings" << std::endl; 
+}
+
+//Does a BFS as according to specifications and what not. It keeps track of what nodes it 'sees' and 'visits', noting distances and from which 'parent' node that distance was recorded from.
+std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> CampusGraph::graphBFS(BuildingNode* start) const {
+    //Build queue and visited. Tuple is node, distance, parent node.
+    std::queue<std::tuple<BuildingNode*, int, BuildingNode*>> visitQueue;
+    std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> results;
     
     //Establish the first node in the queue.
-    std::pair<BuildingNode*, int> startPair = {start,0};
-    distances.push_back(startPair);
-    visitQueue.push(startPair);
+    std::tuple<BuildingNode*, int, BuildingNode*> startTuple = {start,0,nullptr};
+    results.push_back(startTuple);
+    visitQueue.push(startTuple);
     
     //Go thorugh queue until it's empty.
     while (not visitQueue.empty()) {
-        std::pair<BuildingNode*, int>& currentPair = visitQueue.front();
+        std::tuple<BuildingNode*, int, BuildingNode*>& currentTuple = visitQueue.front();
         
         //loop through all of the neighbors of the current node in question.
-        for (BuildingNode* b : currentPair.first->neighbors) {
+        for (BuildingNode* b : std::get<0>(currentTuple)->neighbors) {
             bool valid = true;
             
             //If it's already in the distance vector, it's already been seen, pass it over.
-            for (std::pair<BuildingNode*, int>& bd : distances) {
-                if (bd.first == b) {
+            for (std::tuple<BuildingNode*, int, BuildingNode*>& bd : results) {
+                if (std::get<0>(bd) == b) {
                     valid = false;
                     break;
                 }
@@ -211,19 +224,14 @@ void CampusGraph::displayReachable() const {
             if (not valid) continue;
             
             //This is a new node, add it to the queue, and record the distance.
-            std::pair<BuildingNode*, int> newQueue = {b,currentPair.second + 1};
-            distances.push_back(newQueue);
+            std::tuple<BuildingNode*, int, BuildingNode*> newQueue = {b,std::get<1>(currentTuple) + 1, std::get<0>(currentTuple)};
+            results.push_back(newQueue);
             visitQueue.push(newQueue);
         }
         visitQueue.pop();
     }
     
-    //Report back to the user like the good script we are.
-    std::cout << "Reachable buildings from " << start->buildingName << std::endl;
-    for (std::pair<BuildingNode*, int>& bd : distances) {
-        std::cout << bd.first->buildingName << " (distance " << bd.second << ")" << std::endl;
-    }
-    std::cout << "Reachable: " << distances.size() << " of " << CampusBuildings.size() << " buildings" << std::endl; 
+    return results;
 }
 
 //File loading function, loads all of the buildings into the graph. Treats unopenable files as blank files like requested. Rejects lines that have bars (I mean these: | ), and duplicates. 
