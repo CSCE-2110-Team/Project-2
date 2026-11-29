@@ -11,6 +11,7 @@ Wesley Jackson:
 - Updated Reachability to use the new BFS search instead of having it built in.
 - Used existing functions and new BFS function to make the required shortest path and connectivity report functions.
 - Added my functions to the main.cpp menu.
+- Added my buildings and connections test data.
 
 Robert Clark:
 -incharge of Facility Loading
