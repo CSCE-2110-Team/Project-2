@@ -195,6 +195,85 @@ void CampusGraph::displayReachable() const {
     std::cout << "Reachable: " << results.size() << " of " << CampusBuildings.size() << " buildings" << std::endl; 
 }
 
+//Prompts the user for a start and target. Uses BFS to find the paths to all nodes from the start, then it follows the first path that connected to the user specified target node.
+void CampusGraph::shortestPath() const {
+    //Get user input.
+    std::cout << "Input starting building name: ";
+    std::string name;
+    std::getline(std::cin, name);
+    name = trimstr(name);
+    
+    //Validating that the user isn't mute.
+    if (name.empty()) {
+        std::cout << "Invalid name (No name given)" << std::endl;
+        return;
+    }
+    
+    //Validating that the user isn't crazy and the node exists.
+    BuildingNode* start = getBuilding(name);
+    if (start == nullptr) {
+        std::cout << "Invalid name (Building Name does not exist)" << std::endl;
+        return;
+    }
+
+    //Get user input. (again, probably could compartamentalize this into a function but I didn't feel like it.)
+    std::cout << "Input target building name: ";
+    std::getline(std::cin, name);
+    name = trimstr(name);
+    
+    //Validating that the user isn't mute.
+    if (name.empty()) {
+        std::cout << "Invalid name (No name given)" << std::endl;
+        return;
+    }
+    
+    //Validating that the user isn't crazy and the node exists.
+    BuildingNode* target = getBuilding(name);
+    if (target == nullptr) {
+        std::cout << "Invalid name (Building Name does not exist)" << std::endl;
+        return;
+    }
+
+    //Does the BFS search. See graphBFS for more.
+    std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> results = graphBFS(start); //Searchies (╭ರv•)
+
+    //Gets the tupled result for the target.
+    std::tuple<BuildingNode*, int, BuildingNode*>* currentTuple = getResultPointer(results, target);
+
+    //If the tupled result for the target isn't found, then there is NO path to it.
+    if (currentTuple == nullptr) {
+        std::cout << "No path found!" << std::endl;
+        return;
+    }
+
+    //From the target, it follows the parent chain all the way back to the start node, building a path list (which happens to be backwards. Hence the reverse.)
+    std::vector<BuildingNode*> shortestPath;
+    while (currentTuple != nullptr) {
+        shortestPath.push_back(std::get<0>(currentTuple));
+        currentTuple = getResultPointer(results, std::get<2>(currentTuple));
+    }
+    std::reverse(shortestPath.begin(), shortestPath.end());
+
+    //Reads the path list and couts the building and neighbor count one per line.
+    std::cout << "Shortest path from " << start->buildingName << " to " << target->buildingName << ":" << std::endl;
+    int counter = 0;
+    for(BuildingNode* b : shortestPath) {
+        counter++;
+        std::cout << counter << " - " << b->buildingName << std::endl;
+    }
+    std::cout << "Total Connections: " << counter - 1 << std::endl;
+}
+
+//Helper function, gets the pointer to the tuple in results that contains a specified buildingNode.
+std::tuple<BuildingNode*, int, BuildingNode*>* getResultPointer(std::vector<std::tuple<BuildingNode*, int, BuildingNode*>>& results, BuildingNode* building) {
+    for (std::tuple<BuildingNode*, int, BuildingNode*>& bd : results) {
+        if (std::get<0>(bd) == building) {
+            return &bd;
+        }
+    }
+    return nullptr;
+}
+
 //Does a BFS as according to specifications and what not. It keeps track of what nodes it 'sees' and 'visits', noting distances and from which 'parent' node that distance was recorded from.
 std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> CampusGraph::graphBFS(BuildingNode* start) const {
     //Build queue and visited. Tuple is node, distance, parent node.
