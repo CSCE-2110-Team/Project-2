@@ -11,6 +11,7 @@
 #include <fstream>
 #include <queue>
 #include <cctype>
+#include algorithm
 
 //Destructor, prevents memory leaks from pointers not being eradicated properly.
 CampusGraph::~CampusGraph() {
@@ -195,6 +196,16 @@ void CampusGraph::displayReachable() const {
     std::cout << "Reachable: " << results.size() << " of " << CampusBuildings.size() << " buildings" << std::endl; 
 }
 
+//Helper function: gets the pointer to the tuple in results that contains a specified buildingNode.
+std::tuple<BuildingNode*, int, BuildingNode*>* getResultPointer(std::vector<std::tuple<BuildingNode*, int, BuildingNode*>>& results, BuildingNode* building) {
+    for (std::tuple<BuildingNode*, int, BuildingNode*>& bd : results) {
+        if (std::get<0>(bd) == building) {
+            return &bd;
+        }
+    }
+    return nullptr;
+}
+
 //Prompts the user for a start and target. Uses BFS to find the paths to all nodes from the start, then it follows the first path that connected to the user specified target node.
 void CampusGraph::shortestPath() const {
     //Get user input.
@@ -249,8 +260,8 @@ void CampusGraph::shortestPath() const {
     //From the target, it follows the parent chain all the way back to the start node, building a path list (which happens to be backwards. Hence the reverse.)
     std::vector<BuildingNode*> shortestPath;
     while (currentTuple != nullptr) {
-        shortestPath.push_back(std::get<0>(currentTuple));
-        currentTuple = getResultPointer(results, std::get<2>(currentTuple));
+        shortestPath.push_back(std::get<0>(*currentTuple));
+        currentTuple = getResultPointer(results, std::get<2>(*currentTuple));
     }
     std::reverse(shortestPath.begin(), shortestPath.end());
 
@@ -262,16 +273,6 @@ void CampusGraph::shortestPath() const {
         std::cout << counter << " - " << b->buildingName << std::endl;
     }
     std::cout << "Total Connections: " << counter - 1 << std::endl;
-}
-
-//Helper function, gets the pointer to the tuple in results that contains a specified buildingNode.
-std::tuple<BuildingNode*, int, BuildingNode*>* getResultPointer(std::vector<std::tuple<BuildingNode*, int, BuildingNode*>>& results, BuildingNode* building) {
-    for (std::tuple<BuildingNode*, int, BuildingNode*>& bd : results) {
-        if (std::get<0>(bd) == building) {
-            return &bd;
-        }
-    }
-    return nullptr;
 }
 
 void CampusGraph::ConnectivityReport() const {
