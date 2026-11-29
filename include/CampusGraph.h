@@ -42,6 +42,7 @@ public:
     void displayReachable() const;
 
     //Final functions
+    void shortestPath() const;
     std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> graphBFS(BuildingNode* start) const
 
     //Loader Functions
