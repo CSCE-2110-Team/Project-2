@@ -36,7 +36,10 @@ Project2Final/
     .gitignore
 
 
-cmds to run: 
-g++ -o Project2Final -Iinclude src/main.cpp src/HashTable.cpp src/Facility.cpp src/department.cpp src/CampusGraph.cpp
+cmd to compile: g++ -o Project2Final -Iinclude src/*.cpp
+cmd to run: Project2Final [optional data/ directory]
+
+ex.
+g++ -o Project2Final -Iinclude src/*.cpp
 ./Project2Final.exe           (auto chooses data/ directory)
 ./Project2Final.exe testdata/ (uses input files in testdata/ directory)
