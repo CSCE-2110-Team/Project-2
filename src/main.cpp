@@ -117,6 +117,7 @@ int main(int argc, char* argv[]) {
       graph.displayReachable();
     }
     else if (selection == 8) {
+      graph.shortestPath();
     }
     else if (selection == 9) {
       string parent, department;
@@ -157,6 +158,7 @@ int main(int argc, char* argv[]) {
       generateCategoryReport(facilities);
     }
     else if (selection == 17) {
+      graph.ConnectivityReport();
     }
     else if (selection == 18) {
       cout << "Exiting... " << endl;

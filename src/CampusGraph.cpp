@@ -163,12 +163,8 @@ void CampusGraph::displayCounts() const {
     }
 }
 
-//Does a BFS as according to specifications and what not. It keeps track of what nodes it 'sees' and 'visits'. At the end it reports all of its visited nodes and how far they were from the initial node.
+//Uses graphBFS to get distances and using the returned results, reports all of its visited nodes and how far they were from the initial node.
 void CampusGraph::displayReachable() const {
-    //Build queue and visited. Pair is node, distance.
-    std::queue<std::pair<BuildingNode*, int>> visitQueue;
-    std::vector<std::pair<BuildingNode*, int>> distances;
-    
     //Get user input.
     std::cout << "Input starting building name: ";
     std::string name;
@@ -187,23 +183,177 @@ void CampusGraph::displayReachable() const {
         std::cout << "Invalid name (Building Name does not exist)" << std::endl;
         return;
     }
+
+    //Does the BFS search. See graphBFS for more.
+    std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> results = graphBFS(start);
+    
+    //Report back to the user like the good script we are.
+    std::cout << "Reachable buildings from " << start->buildingName << std::endl;
+    for (const std::tuple<BuildingNode*, int, BuildingNode*>& bd : results) {
+        std::cout << std::get<0>(bd)->buildingName << " (distance " << std::get<1>(bd) << ")" << std::endl;
+    }
+    std::cout << "Reachable: " << results.size() << " of " << CampusBuildings.size() << " buildings" << std::endl; 
+}
+
+//Prompts the user for a start and target. Uses BFS to find the paths to all nodes from the start, then it follows the first path that connected to the user specified target node.
+void CampusGraph::shortestPath() const {
+    //Get user input.
+    std::cout << "Input starting building name: ";
+    std::string name;
+    std::getline(std::cin, name);
+    name = trimstr(name);
+    
+    //Validating that the user isn't mute.
+    if (name.empty()) {
+        std::cout << "Invalid name (No name given)" << std::endl;
+        return;
+    }
+    
+    //Validating that the user isn't crazy and the node exists.
+    BuildingNode* start = getBuilding(name);
+    if (start == nullptr) {
+        std::cout << "Invalid name (Building Name does not exist)" << std::endl;
+        return;
+    }
+
+    //Get user input. (again, probably could compartamentalize this into a function but I didn't feel like it.)
+    std::cout << "Input target building name: ";
+    std::getline(std::cin, name);
+    name = trimstr(name);
+    
+    //Validating that the user isn't mute.
+    if (name.empty()) {
+        std::cout << "Invalid name (No name given)" << std::endl;
+        return;
+    }
+    
+    //Validating that the user isn't crazy and the node exists.
+    BuildingNode* target = getBuilding(name);
+    if (target == nullptr) {
+        std::cout << "Invalid name (Building Name does not exist)" << std::endl;
+        return;
+    }
+
+    //Does the BFS search. See graphBFS for more.
+    std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> results = graphBFS(start); //Searchies (╭ರv•)
+
+    //Gets the tupled result for the target.
+    std::tuple<BuildingNode*, int, BuildingNode*>* currentTuple = getResultPointer(results, target);
+
+    //If the tupled result for the target isn't found, then there is NO path to it.
+    if (currentTuple == nullptr) {
+        std::cout << "No path found!" << std::endl;
+        return;
+    }
+
+    //From the target, it follows the parent chain all the way back to the start node, building a path list (which happens to be backwards. Hence the reverse.)
+    std::vector<BuildingNode*> shortestPath;
+    while (currentTuple != nullptr) {
+        shortestPath.push_back(std::get<0>(currentTuple));
+        currentTuple = getResultPointer(results, std::get<2>(currentTuple));
+    }
+    std::reverse(shortestPath.begin(), shortestPath.end());
+
+    //Reads the path list and couts the building and neighbor count one per line.
+    std::cout << "Shortest path from " << start->buildingName << " to " << target->buildingName << ":" << std::endl;
+    int counter = 0;
+    for(BuildingNode* b : shortestPath) {
+        counter++;
+        std::cout << counter << " - " << b->buildingName << std::endl;
+    }
+    std::cout << "Total Connections: " << counter - 1 << std::endl;
+}
+
+//Helper function, gets the pointer to the tuple in results that contains a specified buildingNode.
+std::tuple<BuildingNode*, int, BuildingNode*>* getResultPointer(std::vector<std::tuple<BuildingNode*, int, BuildingNode*>>& results, BuildingNode* building) {
+    for (std::tuple<BuildingNode*, int, BuildingNode*>& bd : results) {
+        if (std::get<0>(bd) == building) {
+            return &bd;
+        }
+    }
+    return nullptr;
+}
+
+void CampusGraph::ConnectivityReport() const {
+    //Get total buildings
+    int buildingCount = CampusBuildings.size();
+    if (buildingCount == 0) {
+        std::cout << "(No Buildings)" << std::endl;
+        return;
+    }
+
+    //Get the sum of all degrees, the highest degree (including all buildings tied for max), and all isolated buildings, and determine the component count! (This parts a real overachiever eh?)
+    int degreeSum = 0;
+    int maxDegree = 0;
+    int componentCount = 0;
+    std::vector<BuildingNode*> maxDegreers;
+    std::vector<BuildingNode*> isolationists;
+    std::vector<BuildingNode*> visited;
+    for (BuildingNode* b : CampusBuildings) {
+        int degree = b->neighbors.size();
+        degreeSum += degree;
+
+        //If degree is higher than max, push out all the loser buildings who thought they had the highest degree and put in the new champion.
+        if (degree > maxDegree) {
+            maxDegree = degree;
+            maxDegreers.clear();
+            maxDegreers.push_back(b);
+        } //Else if you match the maxDegree record, just like, co-own that spot? Just scoot in.
+        else if (degree == maxDegree) {
+            maxDegreers.push_back(b);
+        }
+
+        //Also, if your degree is zero? You got no friends. Get isolationisted!
+        if (degree == 0) isolationists.push_back(b);
+
+        //Component detection section past here. If you were already discovered, sod off.
+        if (std::find(visited.begin(), visited.end(), b) != visited.end()) continue;
+
+        //Find all connected nodes.
+        std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> component = graphBFS(b);
+
+        //Mark these all as a component visited.
+        for (const std::tuple<BuildingNode*, int, BuildingNode*>& result : component) visited.push_back(std::get<0>(result));
+
+        //'tis one component.
+        componentCount++;
+    }
+
+    //Total Connections can be calculated (for undirected graphs) using the sum of all degrees divided by two. I'm pretty sure I already explained this somewhere else... But I don't care!
+    int connectionCount = degreeSum/2;
+
+    //Now to report to the user our brilliant report, which I'm sure they'll appreciate (not).
+    std::cout << "Total Buildings: " << buildingCount << std::endl;
+    std::cout << "Total Connections: " << connectionCount << std::endl;
+    std::cout << "Highest Degree: " << maxDegree << ", held by:";
+    for (BuildingNode* b : maxDegreers) std::cout << " " << b->buildingName;
+    std::cout << std::endl << "Isolated Buildings:";
+    for (BuildingNode* b : isolationists) std::cout << " " << b->buildingName;
+    std::cout << std::endl << "Total Components: " << componentCount << std::endl;
+}
+
+//Does a BFS as according to specifications and what not. It keeps track of what nodes it 'sees' and 'visits', noting distances and from which 'parent' node that distance was recorded from.
+std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> CampusGraph::graphBFS(BuildingNode* start) const {
+    //Build queue and visited. Tuple is node, distance, parent node.
+    std::queue<std::tuple<BuildingNode*, int, BuildingNode*>> visitQueue;
+    std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> results;
     
     //Establish the first node in the queue.
-    std::pair<BuildingNode*, int> startPair = {start,0};
-    distances.push_back(startPair);
-    visitQueue.push(startPair);
+    std::tuple<BuildingNode*, int, BuildingNode*> startTuple = {start,0,nullptr};
+    results.push_back(startTuple);
+    visitQueue.push(startTuple);
     
     //Go thorugh queue until it's empty.
     while (not visitQueue.empty()) {
-        std::pair<BuildingNode*, int>& currentPair = visitQueue.front();
+        std::tuple<BuildingNode*, int, BuildingNode*>& currentTuple = visitQueue.front();
         
         //loop through all of the neighbors of the current node in question.
-        for (BuildingNode* b : currentPair.first->neighbors) {
+        for (BuildingNode* b : std::get<0>(currentTuple)->neighbors) {
             bool valid = true;
             
             //If it's already in the distance vector, it's already been seen, pass it over.
-            for (std::pair<BuildingNode*, int>& bd : distances) {
-                if (bd.first == b) {
+            for (std::tuple<BuildingNode*, int, BuildingNode*>& bd : results) {
+                if (std::get<0>(bd) == b) {
                     valid = false;
                     break;
                 }
@@ -211,19 +361,14 @@ void CampusGraph::displayReachable() const {
             if (not valid) continue;
             
             //This is a new node, add it to the queue, and record the distance.
-            std::pair<BuildingNode*, int> newQueue = {b,currentPair.second + 1};
-            distances.push_back(newQueue);
+            std::tuple<BuildingNode*, int, BuildingNode*> newQueue = {b,std::get<1>(currentTuple) + 1, std::get<0>(currentTuple)};
+            results.push_back(newQueue);
             visitQueue.push(newQueue);
         }
         visitQueue.pop();
     }
     
-    //Report back to the user like the good script we are.
-    std::cout << "Reachable buildings from " << start->buildingName << std::endl;
-    for (std::pair<BuildingNode*, int>& bd : distances) {
-        std::cout << bd.first->buildingName << " (distance " << bd.second << ")" << std::endl;
-    }
-    std::cout << "Reachable: " << distances.size() << " of " << CampusBuildings.size() << " buildings" << std::endl; 
+    return results;
 }
 
 //File loading function, loads all of the buildings into the graph. Treats unopenable files as blank files like requested. Rejects lines that have bars (I mean these: | ), and duplicates. 

@@ -1,0 +1,31 @@
+# Valid Buildings (Should be accepted)
+Library
+Student Union
+Science Building
+Engineering Building
+Business Building
+Gym
+Observatory
+
+# Duplicate Buildings (Should be rejected)
+Library
+Gym
+sCiencE BuiLding
+   Library   
+
+# Odd Casing (Should be retained)
+WaTer fOuntAin
+GenERaL aCAdemIc bUilDiNG
+
+# Different internal whitespacing (Should be considered a unique building and accepted)
+Student   Union
+
+   #This comment should be ignored despite the preceding whitespace.
+
+# Incorrect Field count (Too many bars |, should be rejected)
+Gym|Library
+Business Building|Observatory|Engineering Building|Student Union
+
+# Hashtags within building names (Should be read and valid.)
+Library #2
+Gym #42

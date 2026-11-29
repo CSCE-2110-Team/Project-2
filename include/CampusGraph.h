@@ -41,6 +41,11 @@ public:
     void displayCounts() const;
     void displayReachable() const;
 
+    //Final functions
+    void shortestPath() const;
+    void ConnectivityReport() const;
+    std::vector<std::tuple<BuildingNode*, int, BuildingNode*>> graphBFS(BuildingNode* start) const
+
     //Loader Functions
     void loadBuildings(const std::string& directory);
     void loadConnections(const std::string& directory);

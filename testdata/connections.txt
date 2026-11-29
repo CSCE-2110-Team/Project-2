@@ -1,0 +1,54 @@
+# Valid Connections (should be accepted)
+Library|Student Union
+Library|Business Building
+Student Union|Science Building
+Student Union|Gym
+Science Building|Engineering Building
+Business Building|Gym
+
+# Padding white space (should be trimmed and accepted)
+  Water Fountain | Student   Union
+
+# Case Insensitivity (shouldn't care what case it is, and be accepted)
+WATER FOUNTAIN|SCIENCE BUILDING
+StUDenT   uNioN|stUdent UnIon
+
+# Hashtags within building names. (Should be treated as part of the name, not a comment.)
+Gym #42|Library #2
+Science Building|Gym #42
+
+    #Indentation before a hashtag should still work as a comment and not be read as a connection.
+
+# Duplicates (should be rejected)
+Science Building|Engineering Building
+
+# Reverse Duplicates (Should be rejected, reversed or not, the connection shouldn't be doubled.)
+Gym|Student Union
+Business Building|Library
+
+#Self Connection (Should be rejected)
+Gym|Gym
+Library|Library
+Water Fountain|Water Fountain
+
+#Unknown Building (Should be rejected)
+Library|Narnia
+Narnia|Student Union
+
+#Misspelling (Should be rejected, unknown building)
+Library|Student Onion
+Buisness Building|Librarby
+Gyme|Water Fountain
+
+#Empty Field (should be rejected)
+Library|
+|
+|Student Union
+
+#Too few fields (should be rejected)
+Library
+Student Union
+
+#Too many fields (should be rejected)
+Library|Student Union|Water Fountain
+Business Building|Gym|Science Building|Engineering Building|Library|Student Union|Observatory|Water Fountain|General Academic Building|Student   Union|Library #2|Gym #42
