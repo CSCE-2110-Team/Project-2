@@ -1,0 +1,16 @@
+Test Results using testdata input files.
+---------------------------------------------------------------------------------------------
+10.1
+TEST 1:
+[M1] Valid records, blank lines, comment lines, and records with too few or too many fields.
+Expected:
+    -Valid records accepted. All comment lines and blank lines ignored, and too few or too many fields rejected.
+Actual Result:
+  testdata/buildings.txt loaded. Accepted: 12, rejected: 6.
+  testdata/connections.txt loaded. Accepted: 11, rejected: 18.
+  testdata/facilities.txt: 23 accepted, 11 rejected.
+  testdata/departments.txt loaded. Accepted: 7, rejected: 5.
+PASS
+
+TEST 2:
+[M1] A missing file.
