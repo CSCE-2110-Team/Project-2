@@ -39,7 +39,7 @@ Project2Final/
 cmd to compile: g++ -o Project2Final -Iinclude src/*.cpp
 cmd to run: Project2Final [optional data/ directory]
 
-ex.
+ex. IN CELL SERVERS
 g++ -o Project2Final -Iinclude src/*.cpp
-./Project2Final.exe           (auto chooses data/ directory)
-./Project2Final.exe testdata/ (uses input files in testdata/ directory)
+./Project2Final           (auto chooses data/ directory)
+./Project2Final testdata/ (uses input files in testdata/ directory)
