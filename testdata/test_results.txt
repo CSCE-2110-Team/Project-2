@@ -3,6 +3,8 @@ Test Results using testdata input files.
 10.1
 TEST 1:
 [M1] Valid records, blank lines, comment lines, and records with too few or too many fields.
+Input:
+    -ran code using testdata/
 Expected:
     -Valid records accepted. All comment lines and blank lines ignored, and too few or too many fields rejected.
 Actual Result:
@@ -13,4 +15,52 @@ Actual Result:
 PASS
 
 TEST 2:
-[M1] A missing file.
+[M1] A missing file. 
+Input:
+    -Changed departments.txt to department.txt (Missing the end).
+Expected:
+    -Program keeps running and notifies that file could not be loaded.
+Actual:
+    Warning: Could not open testdata/departments.txt
+NO crash
+PASS
+
+TEST 3:
+[M1] Duplicate building names that differ only by capitalization, and duplicate facility IDs that differ only by capitalization.
+Input:
+    -same buildings and facilities with different capital letters from building.txt and faciltiies.txt in testdata/ 
+Expected:
+    -The first building and facility will be accepted, and all duplicates rejected regardless of capitalization.
+Actual:
+    Warning: duplicate building from testdata/buildings.txt on line 11. Duplicate building: "Library"
+    Warning: duplicate building from testdata/buildings.txt on line 12. Duplicate building: "Gym"
+    Warning: duplicate building from testdata/buildings.txt on line 13. Duplicate building: "sCiencE BuiLding"
+    Warning: duplicate building from testdata/buildings.txt on line 14. Duplicate building: "Library"
+    Duplicate Facility ID.24
+    Duplicate Facility ID.25
+    Duplicate Facility ID.26
+    Duplicate Facility ID.29
+PASS
+
+Test 4:
+    [M1] Unknown building references (in connections and in facilities), duplicate and reversed connections, and unknown department parents.
+
+Input:
+    -input files from testdata/ that have all the required faults.
+Expected:
+    -facilties and connections with unknown buildings rejected
+    -duplicate connections rejected
+    -first connection accepted, and rejected even if presented in reverse. (undirected as specified in canvas)
+    -Departments with unknown parents rejected.
+
+Actual:
+    Unknown Buildings:
+        Warning: Invalid 'to' building from testdata/connections.txt on line 35. Invalid building: "Narnia"
+        Warning: Invalid 'from' building from testdata/connections.txt on line 36. Invalid building: "Narnia"
+        Warning: Invalid 'to' building from testdata/connections.txt on line 39. Invalid building: "Student Onion"
+        Warning: Invalid 'from' building from testdata/connections.txt on line 40. Invalid building: "Buisness Building"
+        Warning: Invalid 'from' building from testdata/connections.txt on line 41. Invalid building: "Gyme"
+        Warning: Invalid 'to' building from testdata/connections.txt on line 44. Invalid building: ""
+        Warning: Invalid 'from' building from testdata/connections.txt on line 45. Invalid building: ""
+        Warning: Invalid 'from' building from testdata/connections.txt on line 46. Invalid building: ""
+        Unknown building on line 40: Fake Name
