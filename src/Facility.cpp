@@ -4,6 +4,7 @@
  */
 #include "Facility.h"
 #include "HashTable.h"
+#include "CampusGraph.h"
 #include <cctype>
 #include <fstream>
 #include <iostream>
@@ -11,7 +12,7 @@
 
 using namespace std;
 
-void loadFacilities(const string& path, HashTable& hashTable, vector<Facility>& facilities) {
+void loadFacilities(const string& path, HashTable& hashTable, vector<Facility>& facilities, const CampusGraph& graph) {
     ifstream inputFile(path);
     if (!inputFile.is_open()) {
         cout << "Error opening facilities file: " << path << endl;
@@ -64,6 +65,12 @@ void loadFacilities(const string& path, HashTable& hashTable, vector<Facility>& 
             continue;//verifies the facility record ID is formatted correctly
         }
 
+        if (graph.getBuilding(values[2]) == nullptr) {
+            cout << "Unknown building on line " << lineNumber << ": " << values[2] << endl;
+            rejected++;
+            continue;
+        }
+        
         Facility facility = {id, values[1], values[2], values[3]};
         if (!hashTable.insert(facility)) {
             cout << "Duplicate Facility ID." << lineNumber << endl;
