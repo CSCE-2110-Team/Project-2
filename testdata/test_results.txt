@@ -273,3 +273,171 @@ Actual:
         Total Connections: 2
 PASS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------
+10.4
+
+Test 1:
+[M1] Empty tree (adding the root without a parent prompt), root-only tree, searches for the root, a non-root, and a missing department, adding with an unknown parent, adding a duplicate, and preorder traversal.
+Input:
+    -Menu Option 9.
+        Root to empty tree added
+        unknown parent
+        duplicate
+    -Menu Option 10.
+        search for root in tree
+        search for Non-root ex. Computer science
+        search for non existent department ex. FakeName
+    -Proper Pre-Order Traversal
+Expected:
+    -root able to be added if parent departmentment not loaded in
+    -unknown parent rejected
+    -duplicate rejected
+    -root found
+    -non-root found
+    -missing dept not found
+
+Actual:
+    Empty tree root successfully added:
+        Enter parent department:
+        Enter new department name: FirstDept
+        Root department added: FirstDept
+    Unknown parent:
+        Enter parent department: Unknown
+        Enter new department name: unknown
+        Parent department not found: Unknown
+    Duplicate:
+        Enter parent department: University
+        Enter new department name: Computer Science
+        Department already exists: Computer Science
+    Root search:
+        Enter department name to search: University
+        Department found!
+        Name: University
+        Parent: None
+        Direct children: 2
+        Depth: 0
+    Non-root Search:
+        Enter department name to search: Computer Science
+        Department found!
+        Name: Computer Science
+        Parent: College of Engineering
+        Direct children: 0
+        Depth: 2
+    Missing Dept:
+        Enter department name to search: unknown
+        Department not found: unknown
+    Pre-Order Traversal:
+        Pre-Order Traversal:
+            University
+            College of Engineering
+            Computer Science
+            Electrical Engineering
+            College of Science
+            Mathematics
+            Physics
+PASS
+
+Test 2:
+[M1] Invalid menu input, text at numeric prompts, names containing spaces, blank names, and repeated operations after errors.
+Input:
+    -number or letter not in menu or in selections they shouldnt be
+    -search for name with space
+    -search with no name
+    -search with good name after search with wrong name
+Expected:
+    -invalid inputs not accepted without crashing
+    -spaces in names work
+    -blank names rejected
+    -not crashing after errors
+
+Actual:
+    Enter choice: hello world            (in the main menu where it should be a number)
+        Please make a valid selection
+    Name with Space:
+        Enter facility name: Main Lab
+        F001 | Main Lab | Science Building | Laboratory
+        Total matches: 1
+    Blank Name:
+        Enter facility name:
+        Facility name cannot be blank.
+        No facilities found with name:
+    search after errors did not crash system.
+PASS
+
+Test 3:
+[Final] Postorder and level-order traversals; department statistics for an empty tree, a root-only tree, and the sample tree.
+Input:
+    -test files from testdata/
+    -no tree loaded
+    -root only tree loaded
+    -sample tree loaded
+Expected:
+    Post and level orders correct
+    department stats come out correct for all types
+
+Actual:
+    Post Order:
+        Postorder Traversal:
+            Computer Science
+            Electrical Engineering
+            College of Engineering
+            Mathematics
+            Physics
+            College of Science
+            University
+    Level-order:
+        Level-order Traversal:
+        University
+        College of Engineering
+        College of Science
+        Computer Science
+        Electrical Engineering
+        Mathematics
+        Physics
+    Sample Tree:
+        Department Statistics:
+        Total departments: 7
+        Leaf departments: 4
+        Tree height: 2
+    Empty Tree stats:
+        Department Statistics:
+        Total departments: 0
+        Leaf departments: 0
+        Tree height: N/A
+    Root Only Tree:
+        Department Statistics:
+        Total departments: 1
+        Leaf departments: 1
+        Tree height: 0
+PASS
+
+Test 4:
+[Final] Category report with capitalization differences and with no facilities; connectivity report with an isolated building and with a tie for highest degree.
+Input:
+    -Menu Option 16.
+    -Menu Option 17.
+Expected:
+    -Category report case-insensitive
+    -no facilities available for empty
+    -connectivity report lists both buildings in degree tie, and isolated buildings
+
+Actual:
+    ========== Facility Category Report ==========
+        Laboratory: 6 (25.0%)
+        Tutoring: 2 (8.3%)
+        Computer Lab: 3 (12.5%)
+        Classroom: 3 (12.5%)
+        Office: 1 (4.2%)
+        Recreation: 2 (8.3%)
+        Study Area: 3 (12.5%)
+        Storage: 2 (8.3%)
+        Lab: 1 (4.2%)
+        Astronomy: 1 (4.2%)
+    Empty Facility Report:
+        No facilities available. Total: 0
+    Connectivity Report:
+        Total Buildings: 12
+        Total Connections: 11
+        Highest Degree: 4, held by: Student Union Science Building
+        Isolated Buildings: Observatory GenERaL aCAdemIc bUilDiNG
+        Total Components: 3
+    
