@@ -1,5 +1,5 @@
 Test Results using testdata input files.
----------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
 10.1
 TEST 1:
 [M1] Valid records, blank lines, comment lines, and records with too few or too many fields.
@@ -64,3 +64,123 @@ Actual:
         Warning: Invalid 'from' building from testdata/connections.txt on line 45. Invalid building: ""
         Warning: Invalid 'from' building from testdata/connections.txt on line 46. Invalid building: ""
         Unknown building on line 40: Fake Name
+    Duplicate and reversed connections:
+        Warning: duplicate path from testdata/connections.txt on line 23. Duplicate path: "Science Building|Engineering Building"
+        Warning: duplicate path from testdata/connections.txt on line 26. Duplicate path: "Gym|Student Union"
+        Warning: duplicate path from testdata/connections.txt on line 27. Duplicate path: "Business Building|Library"
+    Unknown Department Parents:
+        Warning: testdata/departments.txt:16 - Parent department not found: NonExistentCollege
+        Warning: testdata/departments.txt:17 - Parent department not found: UnknownParent
+PASS
+
+Test 5:
+[Final] Empty files, empty required fields, self-connections, and duplicate department names that differ by capitalization.
+Input:
+    Testfiles from testdata/ that implement all required tests listed above.
+Expected:
+    -records missing fields are rejected.
+    -self-connections rejected
+    -duplicate departments rejected
+
+Actual:
+    Invalid Facility ID 44 (Empty Name)
+    Invalid Facility ID 45 (empty category)
+    Warning: self connection from testdata/connections.txt on line 30. Offending line: "Gym|Gym"
+    Warning: self connection from testdata/connections.txt on line 31. Offending line: "Library|Library"
+    Warning: self connection from testdata/connections.txt on line 32. Offending line: "Water Fountain|Water Fountain"
+    Warning: testdata/departments.txt:11 - Duplicate department name: computer science
+    Warning: testdata/departments.txt:12 - Duplicate department name: MATHEMATICS
+    Warning: testdata/departments.txt:13 - Duplicate department name: physics
+PASS
+
+Test 6:
+[Final] A file with Windows line endings, extra whitespace around fields, a lowercase ID in a data file, and a # inside a name.
+Input:
+    Testfiles from testdata/ that implement all required tests listed above.
+Expected:
+    -Files trim whitespace
+    -Facilities with lowercase IDs accepted as long as they are not duplicates
+    -# inside the name allowed
+
+Actual:
+    All inputs with extra spaces were loaded successfully.
+    Duplicate Facility ID.29 (listed as f010 (a duplicate that is compared to the first F010 and rejected)
+    F026|Lab #101|Science Building|Laboratory (accepted)
+    F027|Room #205|Library|Study Area (accepted)
+PASS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+10.2
+Test 1:
+[M1] Successful, lowercase, invalid-format, and not-found ID searches.
+
+Input:
+    -menu option 2. searching with known accepted, lowercase known accepted, invalid input (ex. B123), and non-existent ID (ex. F666)
+Expected:
+    -accepted ID will be returned regardless of case
+    -invalid input will be rejected
+    -not found message will be recieved
+
+Actual:
+    Enter facility ID: F001
+        Found: Main Lab | Science Building | Laboratory
+    Enter facility ID: f001
+        Found: Main Lab | Science Building | Laboratory
+    Enter facility ID: B123
+        Invalid ID.
+    Enter facility ID: F666
+        No facility found with ID F666. Please try again.
+PASS
+
+Test 2:
+[M1] At least one hash collision, using your own collision test data directory and the HASH-7 diagnostic, and a duplicate-key insertion attempt (confirming that it does not change the collision count).
+
+Input:
+    -input files from testdata/ that meet the above requirements
+Expected:
+    -Hash collision result will show collisions
+    -duplicate inputs will not increment collision count
+
+Actual:
+    Hash Table: capacity=19, entries=24, collisions=6
+    duplicate facility IDs rejected without incrementing count.
+PASS
+
+Test 3:
+[Final] Multiple facilities with the same name; name and category searches that match, do not match, and ignore capitalization.
+Input:
+    -Menu option 3. searching for a name that matches multiple rooms (ex. Tutoring Room), name that matches one room (ex. Main Lab), no name match (ex. no name), and searching with different capitalizations.
+    -menu option 4. searching for a name that matches multiple (ex. Laboratory), name that matches one, and no name match. case insensitive
+
+Expected:
+    -name with multiple rooms will be returned
+    -name with one room returned
+    -message that no facility found for no name
+    -case insensitive
+
+Actual:
+    Enter facility name: Tutoring Room
+        F003 | Tutoring Room | Library | Tutoring
+        F022 | Tutoring Room | Student Union | Tutoring
+        Total matches: 2
+    Enter facility name: Main lab
+        F001 | Main Lab | Science Building | Laboratory
+        Total matches: 1
+Enter facility name: no name
+    No facilities found with name: no name
+Enter facility category: Laboratory
+    F001 | Main Lab | Science Building | Laboratory
+    F002 | Physics Lab A | Science Building | Laboratory
+    F008 | Research Lab | Science Building | Laboratory
+    F011 | Chemistry Lab | Science Building | Laboratory
+    F012 | Biology Lab | Science Building | Laboratory
+    F026 | Lab #101 | Science Building | Laboratory
+    Total matches: 6
+Enter facility category: Astronomy
+    F019 | Telescope Room | Observatory | Astronomy
+    Total matches: 1
+Enter facility category: none
+    No facilities found with category: none
+PASS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+10.3
+Test 1:
