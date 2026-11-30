@@ -184,3 +184,92 @@ PASS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------
 10.3
 Test 1:
+[M1] BFS from a connected building and from an isolated building; BFS with an unknown start; a graph with multiple connected components.
+Input:
+    -Menu option 7. Enter known connected building, known isolated building, and rejected unknown start. 
+    -Menu option 6. Check component count has multiple.
+Expected:
+    - return connections from known connected buildings
+    -return only the isolated building
+    -rejected input for unknown start point
+    -multiple graph component count
+
+Actual:
+    Input starting building name: Science Building
+        Reachable buildings from Science Building
+        Science Building (distance 0)
+        Student Union (distance 1)
+        Engineering Building (distance 1)
+        WaTer fOuntAin (distance 1)
+        Gym #42 (distance 1)
+        Library (distance 2)
+        Gym (distance 2)
+        Student   Union (distance 2)
+        Library #2 (distance 2)
+        Business Building (distance 3)
+        Reachable: 10 of 12 buildings
+    Input starting building name: Observatory
+        Reachable buildings from Observatory
+        Observatory (distance 0)
+        Reachable: 1 of 12 buildings
+    Input starting building name: Unknown
+        Invalid name (Building Name does not exist)
+    Total Buildings: 12
+        Total Connections: 11
+        Library | Degree: 2
+        Student Union | Degree: 4
+        Science Building | Degree: 4
+        Engineering Building | Degree: 1
+        Business Building | Degree: 2
+        Gym | Degree: 2
+        Observatory | Degree: 0
+        WaTer fOuntAin | Degree: 2
+        GenERaL aCAdemIc bUilDiNG | Degree: 0
+        Student   Union | Degree: 2
+        Library #2 | Degree: 1
+        Gym #42 | Degree: 2
+PASS
+
+Test 2:
+[Final] Shortest path where start equals destination, with an unknown start, with an unknown destination, and between buildings with no path.
+Input:
+    -Menu option 8. Path from Library to Library, unknown start, and path between known connected building and known isolated
+Expected:
+    -path from Library to Library will be 1.
+    -path from unknown not accepted
+    -path to unknown not accepted
+    -path to isolated not available
+
+Actual:
+    Input starting building name: Library
+        Input target building name: Library
+        Shortest path from Library to Library:
+        1 - Library
+        Total Connections: 0
+    Input starting building name: None
+        Invalid name (Building Name does not exist)
+    Input starting building name: Library
+        Input target building name: None
+        Invalid name (Building Name does not exist)
+    Input starting building name: Library
+        Input target building name: Observatory
+        No path found!
+PASS
+
+Test 3:
+[Final] Two equally short routes, verifying that neighbor order determines the chosen path (Library to Gym in the sample data, plus a test file of your own).
+Input:
+    -Menu option 8. Path from Library to Gym that can go through either Student Union or Business Building
+Expected:
+    -path through either of those with a connection count of only 2
+
+Actual:
+    Input starting building name: Library
+        Input target building name: Gym
+        Shortest path from Library to Gym:
+        1 - Library
+        2 - Student Union
+        3 - Gym
+        Total Connections: 2
+PASS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
