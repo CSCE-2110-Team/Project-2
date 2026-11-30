@@ -1,0 +1,17 @@
+# DepartmentName|ParentName
+University|NONE
+College of Engineering|University
+College of Science|University
+Computer Science|College of Engineering
+Electrical Engineering|College of Engineering
+Mathematics|College of Science
+Physics|College of Science
+
+# Duplicate Department Names (case-insensitive, should be rejected)
+computer science|College of Engineering
+MATHEMATICS|College of Science
+physics|College of Science
+
+# Unknown Department Parents (should be rejected)
+Department of Medicinal Medications|NonExistentCollege
+School of Underwater Basket Weaving|UnknownParent

@@ -9,6 +9,7 @@
 #include <vector>
 using namespace std;
 class HashTable;
+class CampusGraph;
 
 struct Facility {
   string id;
@@ -17,7 +18,7 @@ struct Facility {
   string category;
 };
 
-void loadFacilities(const string& path, HashTable& hashTable, vector<Facility>& facilities);//Loads and validates from facilities file
+void loadFacilities(const string& path, HashTable& hashTable, vector<Facility>& facilities, const CampusGraph& graph);//Loads and validates from facilities file
 string trimWhitespace(const string& input);//removes whitespace from string. helper function
 string toLowerCase(const string& input);//converts strings to lowercase for case insensitivity/ helperfunction
 bool searchByID(const HashTable& hashTable, const string& id, Facility& foundFac);//searches for facility by ID

@@ -1,0 +1,443 @@
+Test Results using testdata input files.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+10.1
+TEST 1:
+[M1] Valid records, blank lines, comment lines, and records with too few or too many fields.
+Input:
+    -ran code using testdata/
+Expected:
+    -Valid records accepted. All comment lines and blank lines ignored, and too few or too many fields rejected.
+Actual Result:
+  testdata/buildings.txt loaded. Accepted: 12, rejected: 6.
+  testdata/connections.txt loaded. Accepted: 11, rejected: 18.
+  testdata/facilities.txt: 23 accepted, 11 rejected.
+  testdata/departments.txt loaded. Accepted: 7, rejected: 5.
+PASS
+
+TEST 2:
+[M1] A missing file. 
+Input:
+    -Changed departments.txt to department.txt (Missing the end).
+Expected:
+    -Program keeps running and notifies that file could not be loaded.
+Actual:
+    Warning: Could not open testdata/departments.txt
+NO crash
+PASS
+
+TEST 3:
+[M1] Duplicate building names that differ only by capitalization, and duplicate facility IDs that differ only by capitalization.
+Input:
+    -same buildings and facilities with different capital letters from building.txt and faciltiies.txt in testdata/ 
+Expected:
+    -The first building and facility will be accepted, and all duplicates rejected regardless of capitalization.
+Actual:
+    Warning: duplicate building from testdata/buildings.txt on line 11. Duplicate building: "Library"
+    Warning: duplicate building from testdata/buildings.txt on line 12. Duplicate building: "Gym"
+    Warning: duplicate building from testdata/buildings.txt on line 13. Duplicate building: "sCiencE BuiLding"
+    Warning: duplicate building from testdata/buildings.txt on line 14. Duplicate building: "Library"
+    Duplicate Facility ID.24
+    Duplicate Facility ID.25
+    Duplicate Facility ID.26
+    Duplicate Facility ID.29
+PASS
+
+Test 4:
+    [M1] Unknown building references (in connections and in facilities), duplicate and reversed connections, and unknown department parents.
+
+Input:
+    -input files from testdata/ that have all the required faults.
+Expected:
+    -facilties and connections with unknown buildings rejected
+    -duplicate connections rejected
+    -first connection accepted, and rejected even if presented in reverse. (undirected as specified in canvas)
+    -Departments with unknown parents rejected.
+
+Actual:
+    Unknown Buildings:
+        Warning: Invalid 'to' building from testdata/connections.txt on line 35. Invalid building: "Narnia"
+        Warning: Invalid 'from' building from testdata/connections.txt on line 36. Invalid building: "Narnia"
+        Warning: Invalid 'to' building from testdata/connections.txt on line 39. Invalid building: "Student Onion"
+        Warning: Invalid 'from' building from testdata/connections.txt on line 40. Invalid building: "Buisness Building"
+        Warning: Invalid 'from' building from testdata/connections.txt on line 41. Invalid building: "Gyme"
+        Warning: Invalid 'to' building from testdata/connections.txt on line 44. Invalid building: ""
+        Warning: Invalid 'from' building from testdata/connections.txt on line 45. Invalid building: ""
+        Warning: Invalid 'from' building from testdata/connections.txt on line 46. Invalid building: ""
+        Unknown building on line 40: Fake Name
+    Duplicate and reversed connections:
+        Warning: duplicate path from testdata/connections.txt on line 23. Duplicate path: "Science Building|Engineering Building"
+        Warning: duplicate path from testdata/connections.txt on line 26. Duplicate path: "Gym|Student Union"
+        Warning: duplicate path from testdata/connections.txt on line 27. Duplicate path: "Business Building|Library"
+    Unknown Department Parents:
+        Warning: testdata/departments.txt:16 - Parent department not found: NonExistentCollege
+        Warning: testdata/departments.txt:17 - Parent department not found: UnknownParent
+PASS
+
+Test 5:
+[Final] Empty files, empty required fields, self-connections, and duplicate department names that differ by capitalization.
+Input:
+    Testfiles from testdata/ that implement all required tests listed above.
+Expected:
+    -records missing fields are rejected.
+    -self-connections rejected
+    -duplicate departments rejected
+
+Actual:
+    Invalid Facility ID 44 (Empty Name)
+    Invalid Facility ID 45 (empty category)
+    Warning: self connection from testdata/connections.txt on line 30. Offending line: "Gym|Gym"
+    Warning: self connection from testdata/connections.txt on line 31. Offending line: "Library|Library"
+    Warning: self connection from testdata/connections.txt on line 32. Offending line: "Water Fountain|Water Fountain"
+    Warning: testdata/departments.txt:11 - Duplicate department name: computer science
+    Warning: testdata/departments.txt:12 - Duplicate department name: MATHEMATICS
+    Warning: testdata/departments.txt:13 - Duplicate department name: physics
+PASS
+
+Test 6:
+[Final] A file with Windows line endings, extra whitespace around fields, a lowercase ID in a data file, and a # inside a name.
+Input:
+    Testfiles from testdata/ that implement all required tests listed above.
+Expected:
+    -Files trim whitespace
+    -Facilities with lowercase IDs accepted as long as they are not duplicates
+    -# inside the name allowed
+
+Actual:
+    All inputs with extra spaces were loaded successfully.
+    Duplicate Facility ID.29 (listed as f010 (a duplicate that is compared to the first F010 and rejected)
+    F026|Lab #101|Science Building|Laboratory (accepted)
+    F027|Room #205|Library|Study Area (accepted)
+PASS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+10.2
+Test 1:
+[M1] Successful, lowercase, invalid-format, and not-found ID searches.
+
+Input:
+    -menu option 2. searching with known accepted, lowercase known accepted, invalid input (ex. B123), and non-existent ID (ex. F666)
+Expected:
+    -accepted ID will be returned regardless of case
+    -invalid input will be rejected
+    -not found message will be recieved
+
+Actual:
+    Enter facility ID: F001
+        Found: Main Lab | Science Building | Laboratory
+    Enter facility ID: f001
+        Found: Main Lab | Science Building | Laboratory
+    Enter facility ID: B123
+        Invalid ID.
+    Enter facility ID: F666
+        No facility found with ID F666. Please try again.
+PASS
+
+Test 2:
+[M1] At least one hash collision, using your own collision test data directory and the HASH-7 diagnostic, and a duplicate-key insertion attempt (confirming that it does not change the collision count).
+
+Input:
+    -input files from testdata/ that meet the above requirements
+Expected:
+    -Hash collision result will show collisions
+    -duplicate inputs will not increment collision count
+
+Actual:
+    Hash Table: capacity=19, entries=24, collisions=6
+    duplicate facility IDs rejected without incrementing count.
+PASS
+
+Test 3:
+[Final] Multiple facilities with the same name; name and category searches that match, do not match, and ignore capitalization.
+Input:
+    -Menu option 3. searching for a name that matches multiple rooms (ex. Tutoring Room), name that matches one room (ex. Main Lab), no name match (ex. no name), and searching with different capitalizations.
+    -menu option 4. searching for a name that matches multiple (ex. Laboratory), name that matches one, and no name match. case insensitive
+
+Expected:
+    -name with multiple rooms will be returned
+    -name with one room returned
+    -message that no facility found for no name
+    -case insensitive
+
+Actual:
+    Enter facility name: Tutoring Room
+        F003 | Tutoring Room | Library | Tutoring
+        F022 | Tutoring Room | Student Union | Tutoring
+        Total matches: 2
+    Enter facility name: Main lab
+        F001 | Main Lab | Science Building | Laboratory
+        Total matches: 1
+Enter facility name: no name
+    No facilities found with name: no name
+Enter facility category: Laboratory
+    F001 | Main Lab | Science Building | Laboratory
+    F002 | Physics Lab A | Science Building | Laboratory
+    F008 | Research Lab | Science Building | Laboratory
+    F011 | Chemistry Lab | Science Building | Laboratory
+    F012 | Biology Lab | Science Building | Laboratory
+    F026 | Lab #101 | Science Building | Laboratory
+    Total matches: 6
+Enter facility category: Astronomy
+    F019 | Telescope Room | Observatory | Astronomy
+    Total matches: 1
+Enter facility category: none
+    No facilities found with category: none
+PASS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+10.3
+Test 1:
+[M1] BFS from a connected building and from an isolated building; BFS with an unknown start; a graph with multiple connected components.
+Input:
+    -Menu option 7. Enter known connected building, known isolated building, and rejected unknown start. 
+    -Menu option 6. Check component count has multiple.
+Expected:
+    - return connections from known connected buildings
+    -return only the isolated building
+    -rejected input for unknown start point
+    -multiple graph component count
+
+Actual:
+    Input starting building name: Science Building
+        Reachable buildings from Science Building
+        Science Building (distance 0)
+        Student Union (distance 1)
+        Engineering Building (distance 1)
+        WaTer fOuntAin (distance 1)
+        Gym #42 (distance 1)
+        Library (distance 2)
+        Gym (distance 2)
+        Student   Union (distance 2)
+        Library #2 (distance 2)
+        Business Building (distance 3)
+        Reachable: 10 of 12 buildings
+    Input starting building name: Observatory
+        Reachable buildings from Observatory
+        Observatory (distance 0)
+        Reachable: 1 of 12 buildings
+    Input starting building name: Unknown
+        Invalid name (Building Name does not exist)
+    Total Buildings: 12
+        Total Connections: 11
+        Library | Degree: 2
+        Student Union | Degree: 4
+        Science Building | Degree: 4
+        Engineering Building | Degree: 1
+        Business Building | Degree: 2
+        Gym | Degree: 2
+        Observatory | Degree: 0
+        WaTer fOuntAin | Degree: 2
+        GenERaL aCAdemIc bUilDiNG | Degree: 0
+        Student   Union | Degree: 2
+        Library #2 | Degree: 1
+        Gym #42 | Degree: 2
+PASS
+
+Test 2:
+[Final] Shortest path where start equals destination, with an unknown start, with an unknown destination, and between buildings with no path.
+Input:
+    -Menu option 8. Path from Library to Library, unknown start, and path between known connected building and known isolated
+Expected:
+    -path from Library to Library will be 1.
+    -path from unknown not accepted
+    -path to unknown not accepted
+    -path to isolated not available
+
+Actual:
+    Input starting building name: Library
+        Input target building name: Library
+        Shortest path from Library to Library:
+        1 - Library
+        Total Connections: 0
+    Input starting building name: None
+        Invalid name (Building Name does not exist)
+    Input starting building name: Library
+        Input target building name: None
+        Invalid name (Building Name does not exist)
+    Input starting building name: Library
+        Input target building name: Observatory
+        No path found!
+PASS
+
+Test 3:
+[Final] Two equally short routes, verifying that neighbor order determines the chosen path (Library to Gym in the sample data, plus a test file of your own).
+Input:
+    -Menu option 8. Path from Library to Gym that can go through either Student Union or Business Building
+Expected:
+    -path through either of those with a connection count of only 2
+
+Actual:
+    Input starting building name: Library
+        Input target building name: Gym
+        Shortest path from Library to Gym:
+        1 - Library
+        2 - Student Union
+        3 - Gym
+        Total Connections: 2
+PASS
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+10.4
+
+Test 1:
+[M1] Empty tree (adding the root without a parent prompt), root-only tree, searches for the root, a non-root, and a missing department, adding with an unknown parent, adding a duplicate, and preorder traversal.
+Input:
+    -Menu Option 9.
+        Root to empty tree added
+        unknown parent
+        duplicate
+    -Menu Option 10.
+        search for root in tree
+        search for Non-root ex. Computer science
+        search for non existent department ex. FakeName
+    -Proper Pre-Order Traversal
+Expected:
+    -root able to be added if parent departmentment not loaded in
+    -unknown parent rejected
+    -duplicate rejected
+    -root found
+    -non-root found
+    -missing dept not found
+
+Actual:
+    Empty tree root successfully added:
+        Enter parent department:
+        Enter new department name: FirstDept
+        Root department added: FirstDept
+    Unknown parent:
+        Enter parent department: Unknown
+        Enter new department name: unknown
+        Parent department not found: Unknown
+    Duplicate:
+        Enter parent department: University
+        Enter new department name: Computer Science
+        Department already exists: Computer Science
+    Root search:
+        Enter department name to search: University
+        Department found!
+        Name: University
+        Parent: None
+        Direct children: 2
+        Depth: 0
+    Non-root Search:
+        Enter department name to search: Computer Science
+        Department found!
+        Name: Computer Science
+        Parent: College of Engineering
+        Direct children: 0
+        Depth: 2
+    Missing Dept:
+        Enter department name to search: unknown
+        Department not found: unknown
+    Pre-Order Traversal:
+        Pre-Order Traversal:
+            University
+            College of Engineering
+            Computer Science
+            Electrical Engineering
+            College of Science
+            Mathematics
+            Physics
+PASS
+
+Test 2:
+[M1] Invalid menu input, text at numeric prompts, names containing spaces, blank names, and repeated operations after errors.
+Input:
+    -number or letter not in menu or in selections they shouldnt be
+    -search for name with space
+    -search with no name
+    -search with good name after search with wrong name
+Expected:
+    -invalid inputs not accepted without crashing
+    -spaces in names work
+    -blank names rejected
+    -not crashing after errors
+
+Actual:
+    Enter choice: hello world            (in the main menu where it should be a number)
+        Please make a valid selection
+    Name with Space:
+        Enter facility name: Main Lab
+        F001 | Main Lab | Science Building | Laboratory
+        Total matches: 1
+    Blank Name:
+        Enter facility name:
+        Facility name cannot be blank.
+        No facilities found with name:
+    search after errors did not crash system.
+PASS
+
+Test 3:
+[Final] Postorder and level-order traversals; department statistics for an empty tree, a root-only tree, and the sample tree.
+Input:
+    -test files from testdata/
+    -no tree loaded
+    -root only tree loaded
+    -sample tree loaded
+Expected:
+    Post and level orders correct
+    department stats come out correct for all types
+
+Actual:
+    Post Order:
+        Postorder Traversal:
+            Computer Science
+            Electrical Engineering
+            College of Engineering
+            Mathematics
+            Physics
+            College of Science
+            University
+    Level-order:
+        Level-order Traversal:
+        University
+        College of Engineering
+        College of Science
+        Computer Science
+        Electrical Engineering
+        Mathematics
+        Physics
+    Sample Tree:
+        Department Statistics:
+        Total departments: 7
+        Leaf departments: 4
+        Tree height: 2
+    Empty Tree stats:
+        Department Statistics:
+        Total departments: 0
+        Leaf departments: 0
+        Tree height: N/A
+    Root Only Tree:
+        Department Statistics:
+        Total departments: 1
+        Leaf departments: 1
+        Tree height: 0
+PASS
+
+Test 4:
+[Final] Category report with capitalization differences and with no facilities; connectivity report with an isolated building and with a tie for highest degree.
+Input:
+    -Menu Option 16.
+    -Menu Option 17.
+Expected:
+    -Category report case-insensitive
+    -no facilities available for empty
+    -connectivity report lists both buildings in degree tie, and isolated buildings
+
+Actual:
+    ========== Facility Category Report ==========
+        Laboratory: 6 (25.0%)
+        Tutoring: 2 (8.3%)
+        Computer Lab: 3 (12.5%)
+        Classroom: 3 (12.5%)
+        Office: 1 (4.2%)
+        Recreation: 2 (8.3%)
+        Study Area: 3 (12.5%)
+        Storage: 2 (8.3%)
+        Lab: 1 (4.2%)
+        Astronomy: 1 (4.2%)
+    Empty Facility Report:
+        No facilities available. Total: 0
+    Connectivity Report:
+        Total Buildings: 12
+        Total Connections: 11
+        Highest Degree: 4, held by: Student Union Science Building
+        Isolated Buildings: Observatory GenERaL aCAdemIc bUilDiNG
+        Total Components: 3
+    

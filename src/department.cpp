@@ -97,7 +97,9 @@ void DepartmentTree::loadDepartments(string filename) {
 
     string line;
     int lineNumber = 0;
-
+    int accepted = 0;
+    int rejected = 0;
+    
     while (getline(file, line)) {
         lineNumber++;
 
@@ -126,6 +128,7 @@ void DepartmentTree::loadDepartments(string filename) {
                  << " - Invalid format. Expected DepartmentName|ParentName."
                  << endl;
 
+            rejected++;
             continue;
         }
 
@@ -140,6 +143,7 @@ void DepartmentTree::loadDepartments(string filename) {
                  << " - Department name or parent name is empty."
                  << endl;
 
+            rejected++;
             continue;
         }
 
@@ -150,6 +154,7 @@ void DepartmentTree::loadDepartments(string filename) {
                  << " - Duplicate department name: "
                  << departmentName << endl;
 
+            rejected++;
             continue;
         }
 
@@ -162,11 +167,13 @@ void DepartmentTree::loadDepartments(string filename) {
                      << " - The first department must have NONE as its parent."
                      << endl;
 
+                rejected++;
                 continue;
             }
 
             root = new DepartmentNode(departmentName);
-
+            accepted++;
+            
             cout << "Loaded root department: "
                  << departmentName << endl;
 
@@ -184,6 +191,7 @@ void DepartmentTree::loadDepartments(string filename) {
                  << " - Parent department not found: "
                  << parentName << endl;
 
+            rejected++;
             continue;
         }
 
@@ -194,6 +202,7 @@ void DepartmentTree::loadDepartments(string filename) {
         newDepartment->parent = parent;
 
         parent->children.push_back(newDepartment);
+        accepted++;
 
         cout << "Loaded department: "
              << departmentName << endl;
@@ -201,7 +210,8 @@ void DepartmentTree::loadDepartments(string filename) {
 
     file.close();
 
-    cout << "Department loading complete." << endl;
+    cout << filename << " loaded. Accepted: " << accepted
+         << ", rejected: " << rejected << "." << endl;
 }
 
 // Add a department to the tree.

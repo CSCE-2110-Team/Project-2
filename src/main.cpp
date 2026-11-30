@@ -19,7 +19,7 @@ int main(int argc, char* argv[]) {
   graph.loadConnections(directory);
   HashTable hashTable(19);
     vector<Facility> facilities;
-    loadFacilities(directory + "facilities.txt", hashTable, facilities);
+    loadFacilities(directory + "facilities.txt", hashTable, facilities, graph);
 
   DepartmentTree departmentTree;
   departmentTree.loadDepartments(directory + "departments.txt"); //fixed
@@ -148,10 +148,13 @@ int main(int argc, char* argv[]) {
       departmentTree.preorderTraversal();
     }
     else if (selection == 13) {
+      departmentTree.postorderTraversal();
     }
     else if (selection == 14) {
+      departmentTree.levelOrderTraversal();
     }
     else if (selection == 15) {
+      departmentTree.displayStatistics();
     }
     else if (selection == 16) {
       generateCategoryReport(facilities);
